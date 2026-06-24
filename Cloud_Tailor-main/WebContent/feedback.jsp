@@ -1,0 +1,123 @@
+<%@ page contentType="text/html; charset=utf-8" language="java"
+	import="java.sql.*" errorPage=""%>
+<%@page import="dbconnection.Dbconnection"%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloud Tailor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="">
+<link rel="icon" type="image/x-icon" href="img/favicon.ico">
+<link rel="stylesheet" href="css/core-style.css">
+<link rel="stylesheet" href="css/stylefinal.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+</head>
+<body>
+	<div id="wrapper">
+		<header class="header_area">
+			<jsp:include page="userheader.jsp"></jsp:include>
+		</header>
+			
+		<div class="section_heading text-center">
+			<h2>Feedback Form</h2>
+		</div>
+
+		<form id="form1" name="form1" method="post" action="">
+			<div align="center">
+				<%
+					String e = (String) session.getAttribute("emailid");
+					String n = (String) session.getAttribute("fname");
+					String a = (String) session.getAttribute("addr");
+					String m = (String) session.getAttribute("mobile");
+				%>
+				<div class="form-field">
+					<div align="right" class="style1">Full Name</div>
+						<input type="text" name="name" value="<%out.println(n);%>" />
+				</div>
+				<div class="form-field">
+					<div align="right" class="style1">Phone No</div>
+						<input name="phoneno" type="text" maxlength="10"
+							value="<%out.println(m);%>" />
+				</div>
+				<div class="form-field">
+					<div align="right" class="style1">Email Id</div>
+						<input type="email" name="emailid" value="<%out.println(e);%>" />
+				</div>
+				<div class="form-field">
+					<div align="right" class="style1">Feedback</div>
+						<textarea name="feedback"rows="4" cols="50" placeholder="How can we help?" required="required"></textarea>
+				</div><br>
+				<div class="form-field">
+					<div align="right" class="style1">Rate us</div>
+					  <div class="star-rating">	
+						<div class="stars">					     
+				<input type="radio" name="star" id="star-5" value="5">
+                <label for="star-5" class="fas fa-star"></label>
+                <input type="radio" name="star" id="star-4" value="4">
+                <label for="star-4" class="fas fa-star"></label>
+                <input type="radio" name="star" id="star-3" value="3">
+                <label for="star-3" class="fas fa-star"></label>
+                <input type="radio" name="star" id="star-2" value="2">
+                <label for="star-2" class="fas fa-star"></label>
+                <input type="radio" name="star" id="star-1" value="1">
+                <label for="star-1" class="fas fa-star"></label>					
+						</div>
+						</div>
+				</div><br>
+				
+				<div class="button-container">
+					<input type="submit" class="btn karl-btn" name="Submit"
+						value="Submit" />&nbsp;&nbsp; <input type="reset"
+						class="btn karl-btn" name="Submit2" value="Reset" /><br>
+				</div>
+			</div>
+		</form>
+		<div align="center">
+
+			<%
+				if (request.getParameter("Submit") != null) {
+					Connection cn = null;
+					PreparedStatement pstmt = null;
+					try {
+						String fname = request.getParameter("name");
+						String feedback = request.getParameter("feedback");
+						String phno = request.getParameter("phoneno");
+						String email = request.getParameter("emailid");
+						String rating = request.getParameter("star");
+
+						cn = Dbconnection.getConnection();
+
+						// Explicitly specify columns to insert into
+						pstmt = cn.prepareStatement("insert into feedback(fname, feedback, ph, email, rating) values(?,?,?,?,?)");
+
+						pstmt.setString(1, fname);
+						pstmt.setString(2, feedback);
+						pstmt.setString(3, phno);
+						pstmt.setString(4, email);
+						pstmt.setString(5, rating);
+						pstmt.executeUpdate();
+
+						out.println("<script>alert('Submitted Successfully');window.location='guestpage.jsp';</script>");
+					} catch (Exception ex) {
+						out.print("Exception occured: " + ex);
+					} finally {
+						if (pstmt != null) { try { pstmt.close(); } catch (Exception ex) {} }
+						if (cn != null) { try { cn.close(); } catch (Exception ex) {} }
+					}
+				}
+			%>		</div><br><br>
+
+		<footer class="footer_area">
+			<jsp:include page="footer.jsp"></jsp:include>
+		</footer>
+	</div>
+
+	<script src="js/jquery/jquery-2.2.4.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/plugins.js"></script>
+	<script src="js/active.js"></script>
+</body>
+</html>
