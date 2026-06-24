@@ -1,6 +1,7 @@
 package dbconnection;
 
 import java.util.Properties;
+
 import javax.mail.Message;
 import javax.mail.MessagingException;
 import javax.mail.PasswordAuthentication;
@@ -32,7 +33,8 @@ public class SendMail {
 
        // Get the Session object.// and pass username and password
        Session mailsession = Session.getInstance(properties, new javax.mail.Authenticator() {
-           protected PasswordAuthentication getPasswordAuthentication() {
+           @Override
+		protected PasswordAuthentication getPasswordAuthentication() {
                return new PasswordAuthentication("threadedheavens@gmail.com", "zdhfjbaemnxdwwqp");
            }
        });

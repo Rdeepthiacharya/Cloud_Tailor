@@ -8,10 +8,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -21,37 +18,16 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-							</div>
-						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="userheader.jsp"></jsp:include>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+			<%
+				String headerPage = "mainheader.jsp";
+				if (session.getAttribute("user") != null) {
+					headerPage = "adminheader.jsp";
+				} else if (session.getAttribute("emailid") != null) {
+					headerPage = "userheader.jsp";
+				}
+			%>
+			<jsp:include page="<%=headerPage%>"></jsp:include>
 		</header>
-
-		<section class="top-discount-area d-md-flex align-items-center">
-			<div class="single-discount-area">
-				<h5>Quality Product</h5>
-			</div>
-			<div class="single-discount-area">
-				<h5>FREE SHIPPING &amp; RETURNS</h5>
-			</div>
-			<div class="single-discount-area">
-				<h5>24/7 LIVE SUPPORT</h5>
-			</div>
-		</section>
 
 		<section class="new_arrivals_area section_padding_100_0 clearfix">
 			<div class="container">
@@ -98,9 +74,7 @@
 								Price :
 								₹<%=rs.getString("rate")%></h5>
 							<div class="frame">
-								<button class="custom-btn btn-5">
-									<a href='addcart.jsp?id=<%=rs.getString(1)%>'> ADD TO CART </a>
-								</button>
+								<a href='addcart.jsp?id=<%=rs.getString(1)%>' class="custom-btn btn-5">ADD TO CART</a>
 							</div>
 						</div>
 					</div>
@@ -122,13 +96,11 @@
 		</footer>
 	</div>
 
-<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>
-	<script >
+	<script type="text/javascript">
 	var arr = document.getElementsByClassName('filename');
 	for(var i = 0; i < arr.length; i++) {
 	  arr[i].innerHTML = arr[i].innerHTML.replace(/_/g, '_<wbr/>');

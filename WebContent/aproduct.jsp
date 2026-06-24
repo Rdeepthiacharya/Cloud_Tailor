@@ -2,6 +2,12 @@
 <%@ page contentType="text/html; charset=utf-8" language="java"
 	import="java.sql.*" errorPage=""%>
 <%@page import="dbconnection.Dbconnection"%>
+<%
+	if (session.getAttribute("user") == null) {
+		response.sendRedirect("adminsignin.jsp");
+		return;
+	}
+%>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,11 +15,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -23,24 +25,7 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-							</div>
-						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="adminheader.jsp"></jsp:include>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+			<jsp:include page="adminheader.jsp"></jsp:include>
 		</header>
 		<div align="center">
 			<div class="section_heading text-center">
@@ -49,8 +34,7 @@
 			<form id="form1" name="form1" method="post" action="">
 
 				<div class="form-field">
-					<div align="left" class="style1">Product ID</div>
-					<div align="left">
+					<div align="right" class="style1">Product ID</div>
 						<input type="text" name="t1" id="t1"
 							value="<%Connection cn = Dbconnection.getConnection();
 			Statement stmt = cn.createStatement();
@@ -64,66 +48,60 @@
 			}
 			rs.close();
 			String s = "";
-			s = s.valueOf(cnt);
+			s = String.valueOf(cnt);
 			s = "BP-" + s;
 			Cookie cook1 = new Cookie("id", s);
 			cook1.setMaxAge(1200);
 			response.addCookie(cook1);
 			out.println(s);%>" />
-					</div></div>
+					</div>
 					
 				<div class="form-field">
-					<div align="left" class="style1">Description</div>
-					<div align="left">
+					<div align="right" class="style1">Description</div>
 						<textarea name="t2" id="t2" required="required">                
-                                        </textarea>
-					</div></div>
+                        </textarea></div>
 
 				<div class="form-field">
-					<div align="left" class="style1">Rate</div>
-					<div align="left">
+					<div align="right" class="style1">Rate</div>
 						<input name="t3" type="number" min="0" id="t3" required="required" />
-					</div></div>
+					</div>
 
 				<div class="form-field">
-					<div align="left" class="style1">Photo</div>
-					&nbsp;&nbsp;<img src="" id="img_url" alt="your image">
-					<div align="left">
+					<div align="left" class="style1">Photo</div>&nbsp;&nbsp;&nbsp;&nbsp;	
+					<div align="left"><img src="" id="img_url" alt="your image">
 						<input name="t4" type="file" id="img_file"
 							onChange="img_pathUrl(this);" required="required" />
 					</div></div>
 					
+					
+					
 				<div class="form-field">
-					<div align="left" class="style1">Category</div>
-					<div align="left">
+					<div align="right" class="style1">Category</div>	
 						<select name="t5" id="t5">
 							<option value="ethnicwear">Ethnic wear</option>
 							<option value="partywear">Party wear</option>
 							<option value="casualwear">Casual wear</option>
 							<option value="rentaldress">Rental dress</option>
 						</select>
-					</div></div><br>
+					</div><br>
 				
 				<div class="form-field">
-					<div align="left" class="style1">GST %</div>
-					<div align="left">
+					<div align="right" class="style1">GST %</div>
 						<input name="t6" type="text" id="t6" required="required" />
-					</div></div><br>
+					</div><br>
 
 				<div class="form-field">
-					<div align="left">Size</div>
+					<div align="left" class="style1">Size</div>
 					<div align="left">
-						&nbsp; M<input type="checkbox" name="t7" id="t7" value="M" />
-						&nbsp; L<input type="checkbox" name="t7" id="t7" value="L" />
-						&nbsp; XL<input type="checkbox" name="t7" id="t7" value="XL" />
+						M&nbsp;<input type="checkbox" name="t7" id="t7" value="M" />
+						&nbsp;&nbsp;&nbsp; L&nbsp;<input type="checkbox" name="t7" id="t7" value="L" />
+						&nbsp;&nbsp;&nbsp; XL&nbsp;<input type="checkbox" name="t7" id="t7" value="XL" />
 					</div>
 				</div>
 
 				<div class="form-field">
-					<div align="left" class="style1">Stock</div>
-					<div align="left">
+					<div align="right" class="style1">Stock</div>
 						<input name="t8" id="t8" type="number" min="0" required="required" />
-					</div>
 				</div>
 				<br>
 				<br>
@@ -138,10 +116,10 @@
 		<div align="center">
 			<%
 				if (request.getParameter("Submit") != null) {
+					Connection con = null;
+					PreparedStatement pstmt = null;
 					try {
-						Class.forName("com.mysql.jdbc.Driver");
-						Connection con = DriverManager.getConnection("jdbc:mysql://localhost:3306/CloudTailor",
-								"root", "mysql");
+						con = dbconnection.Dbconnection.getConnection();
 						String t1 = request.getParameter("t1").trim();
 						String t2 = request.getParameter("t2").trim();
 						String t3 = request.getParameter("t3").trim();
@@ -151,22 +129,31 @@
 						String t7 = request.getParameter("t7").trim();
 						String t8 = request.getParameter("t8").trim();
 
-						String sql = "INSERT INTO product(pid,pdesc,rate,pic,Category,gst,size,stock) VALUES ('" + t1
-								+ "','" + t2 + "','" + t3 + "','" + t4 + "','" + t5 + "','" + t6 + "','" + t7 + "','" + t8
-								+ "')";
-						PreparedStatement pstmt = con.prepareStatement(sql);
+						String sql = "INSERT INTO product(pid,pdesc,rate,pic,Category,gst,size,stock) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+						pstmt = con.prepareStatement(sql);
+						pstmt.setString(1, t1);
+						pstmt.setString(2, t2);
+						pstmt.setString(3, t3);
+						pstmt.setString(4, t4);
+						pstmt.setString(5, t5);
+						pstmt.setString(6, t6);
+						pstmt.setString(7, t7);
+						pstmt.setString(8, t8);
 						pstmt.executeUpdate();
 
 						Dbconnection obj = new Dbconnection();
-						String src = obj.GetSourcePath() + t4;
-						String dest = obj.GetProjectPath() + t4;
+						String src = Dbconnection.GetSourcePath() + t4;
+						String dest = Dbconnection.GetProjectPath() + t4;
 
 						obj.copy(new File(src), new File(dest));
 
 						out.println("<h1 style='color:red'>SUCCESFULLY Added</h1>");
 
 					} catch (Exception e) {
-						out.println("Exception occured" + e);
+						out.println("Exception occured: " + e);
+					} finally {
+						if (pstmt != null) { try { pstmt.close(); } catch (Exception e) {} }
+						if (con != null) { try { con.close(); } catch (Exception e) {} }
 					}
 				}
 			%>
@@ -175,10 +162,7 @@
 			<jsp:include page="footer.jsp"></jsp:include>
 		</footer>
 	</div>
-
-<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

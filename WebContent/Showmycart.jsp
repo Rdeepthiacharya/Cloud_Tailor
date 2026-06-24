@@ -8,11 +8,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -22,24 +18,7 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-							</div>
-						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="userheader.jsp"></jsp:include>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+			<jsp:include page="userheader.jsp"></jsp:include>
 		</header>
 
 		<div class="section_heading text-center">
@@ -51,19 +30,23 @@
 				<td scope="col">
 					<div align="center">		
 						<%
+							Connection con = null;
+							PreparedStatement pstmt = null;
+							ResultSet rs = null;
+							ResultSetMetaData rmd = null;
 							try {
 								String email = (String) session.getAttribute("emailid");
 
-								Connection con = Dbconnection.getConnection();
+								con = Dbconnection.getConnection();
 
-								Statement stmt = con.createStatement();
-								ResultSet rs;
-								ResultSetMetaData rmd;
+								String s1 = "select pid as ProductId, pdesc as ProductDescription, rate as Rate, GST, "
+										+ "ROUND((rate*gst)/100, 2) as GSTValue, "
+										+ "ROUND(rate+(rate*gst)/100, 2) as TotalAmount, "
+										+ "pic as Photo from carttemp where emailid=?";
 
-								String s1 = "select pid as ProductId,pdesc as ProductDescription,rate as Rate,GST, (rate*gst)/100 as GSTValue,  rate+(rate*gst)/100 as TotalAmount,  pic as Photo from carttemp where emailid="
-										+ "'" + email + "'";
-
-								rs = stmt.executeQuery(s1);
+								pstmt = con.prepareStatement(s1);
+								pstmt.setString(1, email);
+								rs = pstmt.executeQuery();
 
 								out.println("<table border=1 align=center width=80% ><tr>");
 
@@ -71,7 +54,7 @@
 								int n = rmd.getColumnCount();
 								for (int i = 1; i <= n; i++) {
 
-									out.println("<td><b><font size=5>" + rmd.getColumnName(i) + "</font></b></td>");
+									out.println("<td><b><font size=5>" + rmd.getColumnLabel(i) + "</font></b></td>");
 
 								}
 								out.println("<td><b><font size=5>Delete</font></b></td>");
@@ -137,19 +120,19 @@
 								out.println("</table><br>");
 
 								if (temp > 0) {
-									out.println("<a  href=payments.jsp?total=" + temp + "&no=" + count + "&gst=" +  Math.round(gsttotal) +"&finalamt=" +  Math.round(famt) + "&pid="
-											+ pud + "&pname=" + pudn +"><p style='color:#ff084e'>Proceed to Payment</p></a>");
+									out.println("<a href=\"payments.jsp?total=" + temp + "&no=" + count + "&gst=" +  Math.round(gsttotal) +"&finalamt=" +  Math.round(famt) + "&pid="
+											+ pud + "&pname=" + java.net.URLEncoder.encode(pudn, "UTF-8") + "\"><p style='color:#ff084e'>Proceed to Payment</p></a>");
 									out.println("<a href=deleteall.jsp><p style='color:#ff084e'>Delete all from cart</p<a>");
 									out.println("<h3  align=center ><h1 style='color:#FF4500'> Total items=" + count + " Total Cart Value= ₹"
 											+  Math.round(famt) +"</h1></h3>");
 								}
 								out.println("</table><br></body></html>");
-								rs.close();
-								stmt.close();
-								con.close();
-
 							} catch (Exception e) {
 								out.println(e);
+							} finally {
+								if (rs != null) { try { rs.close(); } catch (Exception e) {} }
+								if (pstmt != null) { try { pstmt.close(); } catch (Exception e) {} }
+								if (con != null) { try { con.close(); } catch (Exception e) {} }
 							}
 						%>
 					</div>
@@ -162,9 +145,7 @@
 		</footer>
 	</div>
 
-<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

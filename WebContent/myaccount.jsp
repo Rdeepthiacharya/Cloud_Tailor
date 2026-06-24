@@ -8,11 +8,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -22,24 +18,7 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-							</div>
-						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="userheader.jsp"></jsp:include>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+			<jsp:include page="userheader.jsp"></jsp:include>
 		</header>
 
 		<div align="center">
@@ -58,7 +37,7 @@
 											<h6 class="f-w-600">
 												<%
 													String name = (String) session.getAttribute("fname");
-													out.println(name);
+													out.println(name != null ? name : "Guest");
 												%>
 											</h6>
 										</div>
@@ -73,7 +52,7 @@
 													<h6 class="text-muted f-w-400">
 														<%
 															String em = (String) session.getAttribute("emailid");
-															out.println(em);
+															out.println(em != null ? em : "");
 														%>
 													</h6>
 												</div>
@@ -82,7 +61,7 @@
 													<h6 class="text-muted f-w-400">
 														<%
 															String mb = (String) session.getAttribute("mobile");
-															out.println(mb);
+															out.println(mb != null ? mb : "");
 														%>
 													</h6>
 												</div>
@@ -92,7 +71,7 @@
 													<h6 class="text-muted f-w-400">
 														<%
 															String ad = (String) session.getAttribute("addr");
-															out.println(ad);
+															out.println(ad != null ? ad : "");
 														%>
 													</h6>
 												</div>
@@ -101,7 +80,7 @@
 													<h6 class="text-muted f-w-400">
 														<%
 															String o = (String) session.getAttribute("dob");
-															out.println(o);
+															out.println(o != null ? o : "");
 														%>
 													</h6>
 												</div>
@@ -110,46 +89,34 @@
 											<h6 class="m-b-20 p-b-5 b-b-default f-w-600">Change
 												Password</h6>
 											<div class="row">
-												<div class="col-sm-6">
+												<div class="col-sm-12">
 													<form id="form1" name="form1" method="post" action="">
 														<div class="myDiv">
 															<div class="form-field">
-																<div align="left">
-																	<div>
-																		<span class="style1">Old Password </span>
-																	</div>
-																	<input type="text" name="textfield" id="textfield"
-																		required="required" />
-																</div>
+																<label for="textfield1" class="style1">Current Password</label>
+																<input type="password" name="textfield" placeholder="Enter current password" id="textfield" required="required" />
+																<span toggle="#textfield" class="field-icon toggle-password" style="margin-left: 8px; cursor: pointer; padding-top: 8px;">
+																	<i class="fas fa-eye"></i>
+																</span>
 															</div>
 															<div class="form-field">
-																<div align="left">
-																	<div>
-																		<span class="style1">New Password </span>
-																	</div>
-																	<input type="password" name="textfield2" id='password'
-																		required="required" />
-																</div>
-																<span toggle="#password"
-																	class="field-icon toggle-password"><span
-																	class="material-icons"><i class="fas fa-eye"></i></span></span>
+																<label for="textfield2" class="style1">New Password</label>	
+																<input type="password" name="textfield2" placeholder="Enter new password" id="password" required="required" />
+																<span toggle="#password" class="field-icon toggle-password" style="margin-left: 8px; cursor: pointer; padding-top: 8px;">
+																	<i class="fas fa-eye"></i>
+																</span>
 															</div>
 															<div class="form-field">
-																<div align="left">
-																	<div>
-																		<span class="style1">Confirm Password </span>
-																	</div>
-																	<input type="password" name="textfield3"
-																		id='confirm-password' required="required" />
-																</div>
-																<span toggle="#confirm-password"
-																	class="field-icon toggle-password"><span
-																	class="material-icons"><i class="fas fa-eye"></i></span></span>
+																<label for="textfield3" class="style1">Confirm Password</label>
+																<input type="password" name="textfield3" placeholder="Re-enter new password" id="confirm-password" required="required" />
+																<span toggle="#confirm-password" class="field-icon toggle-password" style="margin-left: 8px; cursor: pointer; padding-top: 8px;">
+																	<i class="fas fa-eye"></i>
+																</span>
 															</div>
-															<br> <input type="submit" class="btn karl-btn"
-																name="Login" value="Reset Password" />&nbsp;&nbsp;<input
-																type="reset" class="btn karl-btn" name="Login2"
-																value="Clear" /><br>
+															<div class="button-container" style="display: flex; gap: 10px; margin-top: 15px;">
+																<input type="submit" class="btn karl-btn" name="Login" value="Reset Password" style="flex: 1;" />
+																<input type="reset" class="btn karl-btn" name="Login2" value="Clear" style="flex: 1;" />
+															</div>
 														</div>
 													</form>
 												</div>
@@ -222,9 +189,7 @@
 		</footer>
 	</div>
 
-<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

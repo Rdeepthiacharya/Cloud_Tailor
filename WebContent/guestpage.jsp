@@ -7,11 +7,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -21,51 +17,110 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
+			<jsp:include page="userheader.jsp"></jsp:include>
+		</header>
+
+			<div class="section_heading text-center">
+			<h2>SHOP NOW</h2>
+		</div>
+
+		<div class="wrapper1">
+			<div class="cols">
+				<div class="col">
+					<div class="container1">
+						<div class="front"
+							style="background-image: url('images/lehanga44.jpg')">
+							<div class="inner">
+								<p>Women Fashion</p>
+								<span>Ethinc Wear</span>
 							</div>
 						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="userheader.jsp"></jsp:include>
-							</nav>
+						<div class="back"
+							style="background-image: url('images/lehanga44.jpg')">
+							<div class="inner">
+								<a href="ethnicwear.jsp" class="btn karl-btn">Check Collection</a>
+							</div>
 						</div>
 					</div>
 				</div>
+				<div class="col">
+					<div class="container1">
+						<div class="front"
+							style="background-image: url('images/partyw4.jpg')">
+							<div class="inner">
+								<p>Women Fashion</p>
+								<span>Party Wear</span>
+							</div>
+						</div>
+						<div class="back"
+							style="background-image: url('images/partyw4.jpg')">
+							<div class="inner">
+								<a href="partywear.jsp" class="btn karl-btn">Check Collection</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="container1">
+						<div class="front"
+							style="background-image: url('images/partydress24.jpg')">
+							<div class="inner">
+								<p>Women Fashion</p>
+								<span>Casual Wear</span>
+							</div>
+						</div>
+						<div class="back"
+							style="background-image: url('images/partydress24.jpg')">
+							<div class="inner">
+								<a href="casualwear.jsp" class="btn karl-btn">Check Collection</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="container1">
+						<div class="front"
+							style="background-image: url('images/rent9.jpg')">
+							<div class="inner">
+								<p>Women Fashion</p>
+								<span>Rental Dress</span>
+							</div>
+						</div>
+						<div class="back"
+							style="background-image: url('images/rent9.jpg')">
+							<div class="inner">
+								<a href="rentaldress.jsp" class="btn karl-btn">Check Collection</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col">
+					<div class="container1">
+						<div class="front"
+							style="background-image: url('images/upcycled9.jpg')">
+							<div class="inner">
+								<p>Women Fashion</p>
+								<span>Customized Products</span>
+							</div>
+						</div>
+						<div class="back"
+							style="background-image: url('images/upcycled9.jpg')">
+							<div class="inner">
+								<a href="customized.jsp" class="btn karl-btn">Check Collection</a>
+							</div>
+						</div>
+					</div>
+				</div>	
 			</div>
-		</header>
-
-		<section class="top-discount-area d-md-flex align-items-center">
-			<div class="single-discount-area">
-				<h5>Quality Product</h5>
-			</div>
-			<div class="single-discount-area">
-				<h5>FREE SHIPPING &amp; RETURNS</h5>
-			</div>
-			<div class="single-discount-area">
-				<h5>24/7 LIVE SUPPORT</h5>
-			</div>
-		</section><br><br>
-
-<video autoplay muted loop id="myVideo">
-  <source src="img/sh.mp4" type="video/mp4">
-</video>
+		</div>
 		<br>
-		<br><br>
+
 		<footer class="footer_area">
 			<jsp:include page="footer.jsp"></jsp:include>
 		</footer>
 	</div>
 
-<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

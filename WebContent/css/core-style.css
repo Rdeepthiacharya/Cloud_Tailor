@@ -9,23 +9,35 @@
 * {
     margin: 0;
     padding: 0;
-    font-family: sans-serif;
 }
 
 body {
     font-weight: 400;
     overflow-x: hidden;
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+}
+
+input, button, select, optgroup, textarea {
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
 }
 
 h1,h2,h3,h4,h5,h6 {
     color: #3a3a3a;
     line-height: 1.2;
     font-weight: 700;
+    font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
 }
+
+h1 { font-size: 28px; }
+h2 { font-size: 24px; }
+h3 { font-size: 20px; }
+h4 { font-size: 18px; }
+h5 { font-size: 16px; }
+h6 { font-size: 14px; }
 
 p {
     color: #3a3a3a;
-    font-size: 6em;
+    font-size: 16px;
     line-height: 1.5;
     font-weight: 400;
 }
@@ -242,20 +254,21 @@ img {
 }
 
 .section_heading h2 {
-    font-size: 40px;
+    font-size: 30px;
     margin-bottom: 0;
     text-transform: capitalize;
-  letter-spacing: 0.8px;
-  font-weight: 900;
-  font-size: clamp(3.4375rem, 3.25rem + 0.75vw, 4rem);
-  background-color: #FF4500;
-  background-image: linear-gradient(45deg, #FF4500,#f57c00);
-  background-size: 100%;
-  background-repeat: repeat;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-background-clip: text;
-  -moz-text-fill-color: transparent;
+    letter-spacing: 0.8px;
+    font-weight: 900;
+    font-size: clamp(3.4375rem, 3.25rem + 0.75vw, 4rem);
+    background-color: #FF4500;
+    background-image: linear-gradient(45deg, #FF4500,#f57c00);
+    background-size: 100%;
+    background-repeat: repeat;
+    background-clip: text; 
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -moz-background-clip: text;
+    -moz-text-fill-color: transparent;
 }
 
 .section_heading.text-left {
@@ -266,7 +279,7 @@ img {
     display: inline-block;
     min-width: 170px;
     height: 55px;
-    border: 3px solid #fff;
+    border: 3px solid #ff084e;
     border-radius: 2px;
     padding: 0 30px;
     text-transform: uppercase;
@@ -314,6 +327,16 @@ img {
 }
 
 /* Header Area CSS */
+.header_area {
+    position: relative;
+    z-index: 1050;
+}
+.header_area,
+.main-menu-area,
+.navbar,
+.navbar-collapse {
+    overflow: visible !important;
+}
 .top_header_area {
     height: 150px;
     width: 100%;
@@ -323,7 +346,7 @@ img {
 
 .main-menu-area {
     position: relative;
-    z-index: 500;
+    z-index: 99999 !important;
 }
 
 .header-right-side-menu > a {
@@ -345,21 +368,27 @@ img {
 }
 
 .main_header_area {
-    height: 130px;
-    padding-top: 10px;
-    padding-left:10px;
-    postion:sticky;
+    height: auto;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    padding-left: 10px;
+    position: sticky;
 }
 
 .main-menu-area{
-    padding-top: 20px;
+    padding-top: 5px;
     padding-right:5px;
     background:transparent;
     backdrop-filter: blur(10px);
 }
 
-.top_logo{
-width: 180px;
+.top_logo {
+	width: 130px;
+}
+
+.footer-logo img {
+	max-width: 100px;
+	height: auto;
 }
 
 .navbar-expand-lg .navbar-nav .nav-link:hover {
@@ -419,7 +448,7 @@ width: 180px;
     -ms-flex: 0 0 33.333333%;
     flex: 0 0 33.333333%;
     max-width: 33.333333%;
-    padding: 40px 15px;
+    padding: 25px;
     background-color: #b8b8b8;
     text-align: center;
     -ms-flex-item-align: stretch;
@@ -506,7 +535,7 @@ width: 180px;
     border-color: #ff084e;
 }
 
-/* Top Catagory Area CSS */
+/* Top Category Area CSS */
 .single_catagory_area {
     padding: 150px 50px;
     width: 50%;
@@ -529,6 +558,7 @@ width: 180px;
     left: 0;
     z-index: -8;
     opacity: 0;
+    filter: alpha(opacity=0); 
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
     -webkit-transition-duration: 500ms;
     transition-duration: 500ms;
@@ -536,6 +566,7 @@ width: 180px;
 
 .single_catagory_area:hover:after {
     opacity: 0.7;
+    filter: alpha(opacity=70);
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=70)";
 }
 
@@ -606,10 +637,15 @@ border-radius: 10px 100px/ 120px 100px;
 }
 
 /* Footer Area CSS */
+.footer_area .container-fluid {
+    padding-left: 90px !important;
+    padding-right: 60px !important;
+}
+
 .footer_area {
     background-color: #fff;
     border-top: 2px solid #e5e5e5;
-    padding: 100px 0 50px;
+    padding: 30px 0 30px;
 }
 
 .footer_content > p {
@@ -622,8 +658,7 @@ border-radius: 10px 100px/ 120px 100px;
 
 .footer_social_area {
     display: inline-block;
-    font-size: 20px;
-    padding: 0 30px;
+    font-size: 20px;    
 }
 
 .footer_social_area a:hover {

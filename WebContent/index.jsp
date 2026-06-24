@@ -7,50 +7,17 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet"
-	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-							</div>
-						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="mainheader.jsp"></jsp:include>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+			<jsp:include page="mainheader.jsp"></jsp:include>
 		</header>
-
-		<section class="top-discount-area d-md-flex align-items-center">
-			<div class="single-discount-area">
-				<h5>Quality Product</h5>
-			</div>
-			<div class="single-discount-area">
-				<h5>FREE SHIPPING &amp; RETURNS</h5>
-			</div>
-			<div class="single-discount-area">
-				<h5>24/7 LIVE SUPPORT</h5>
-			</div>
-		</section>
 
 		<section class="welcome_area">
 			<div class="welcome_slides owl-carousel">
@@ -62,10 +29,7 @@
 							<div class="col-12">
 								<div class="welcome_slide_text">
 									<h2 data-animation="fadeInUp" data-delay="500ms"
-										data-duration="500ms">Fashion Trends</h2>
-									<a href="gsignin.jsp" class="btn karl-btn"
-										data-animation="fadeInUp" data-delay="1s"
-										data-duration="500ms">Shop Now</a>
+										data-duration="500ms">Fashion Trends</h2>									
 									<h6 data-animation="fadeInDown" data-delay="0"
 										data-duration="500ms">* Get 20% off on First Order</h6>
 								</div>
@@ -120,9 +84,6 @@
 										day</h6>
 									<h2 data-animation="bounceInDown" data-delay="500ms"
 										data-duration="500ms">New Collection</h2>
-									<a href="gsignin.jsp" class="btn karl-btn"
-										data-animation="fadeInRightBig" data-delay="1s"
-										data-duration="500ms">Shop Now</a>
 								</div>
 							</div>
 						</div>
@@ -140,7 +101,6 @@
 				<div class="catagory-content">
 					<h6>On Rental Dress</h6>
 					<h2>Sale 20%</h2>
-					<a href="gsignin.jsp" class="btn karl-btn">SHOP NOW</a>
 				</div>
 			</div>
 			<!-- Single Catagory -->
@@ -149,91 +109,11 @@
 				<div class="catagory-content">
 					<h6></h6>
 					<h2>Customized Saree blouse</h2>
-					<a href="gsignin.jsp" class="btn karl-btn">SHOP NOW</a>
 				</div>
 			</div>
 		</section>
-		<!-- ****** Top Catagory Area End ****** -->
+		<br> <br> <br>
 
-		<br> <br> <br> <br>
-
-		<div class="section_heading text-center">
-			<h2>SHOP NOW</h2>
-		</div>
-
-		<div class="wrapper1">
-			<div class="cols">
-				<div class="col">
-					<div class="container1">
-						<div class="front"
-							style="background-image: url('images/lehanga44.jpg')">
-							<div class="inner">
-								<p>Women Fashion</p>
-								<span>Ethinc Wear</span>
-							</div>
-						</div>
-						<div class="back"
-							style="background-image: url('images/lehanga44.jpg')">
-							<div class="inner">
-								<a href="gsignin.jsp" class="btn karl-btn">Check Collection</a>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col">
-					<div class="container1">
-						<div class="front"
-							style="background-image: url('images/partyw4.jpg')">
-							<div class="inner">
-								<p>Women Fashion</p>
-								<span>Party Wear</span>
-							</div>
-						</div>
-						<div class="back"
-							style="background-image: url('images/partyw4.jpg')">
-							<div class="inner">
-								<a href="gsignin.jsp" class="btn karl-btn">Check Collection</a>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col">
-					<div class="container1">
-						<div class="front"
-							style="background-image: url('images/partydress24.jpg')">
-							<div class="inner">
-								<p>Women Fashion</p>
-								<span>Casual Wear</span>
-							</div>
-						</div>
-						<div class="back"
-							style="background-image: url('images/partydress24.jpg')">
-							<div class="inner">
-								<a href="gsignin.jsp" class="btn karl-btn">Check Collection</a>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="col">
-					<div class="container1">
-						<div class="front"
-							style="background-image: url('images/rent9.jpg')">
-							<div class="inner">
-								<p>Women Fashion</p>
-								<span>Rental Dress</span>
-							</div>
-						</div>
-						<div class="back"
-							style="background-image: url('images/rent9.jpg')">
-							<div class="inner">
-								<a href="gsignin.jsp" class="btn karl-btn">Check Collection</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div><br> <br> <br><br>
-		
 		<div class="section_heading text-center">
 			<h2>About Us</h2>
 		</div>
@@ -245,18 +125,17 @@
 			personalized, convenient, and accessible to everyone. We are an
 			innovative online platform that brings together the world of fashion
 			and technology to provide a unique and seamless tailoring experience
-			for our customers. <br>
-			<b>Our Mission:</b> At Cloud Tailoring, our mission is to
-			revolutionize the way people interact with fashion by offering
-			tailor-made clothing solutions in a convenient and efficient manner.
-			We aim to empower individuals to express their personal style and
-			embrace their uniqueness through custom-made garments. <br> <br>
-			<b>What We Offer:</b>
+			for our customers. <br> <b>Our Mission:</b> At Cloud Tailoring,
+			our mission is to revolutionize the way people interact with fashion
+			by offering tailor-made clothing solutions in a convenient and
+			efficient manner. We aim to empower individuals to express their
+			personal style and embrace their uniqueness through custom-made
+			garments. <br> <br> <b>What We Offer:</b>
 			<p>
 				<b>Threaded Heavens:</b> We offer a wide range of customizable
-				clothing options for women. From formal wear to casual
-				attire, our skilled tailors will create garments that perfectly fit
-				your body measurements and style preferences.
+				clothing options for women. From formal wear to casual attire, our
+				skilled tailors will create garments that perfectly fit your body
+				measurements and style preferences.
 			</p>
 			<p>
 				<b>Premium Fabrics and Materials:</b> We understand the importance
@@ -293,79 +172,52 @@
 				browse our collection, and embark on a truly personalized fashion
 				experience. </marquee>
 		</div>
+		<br>
+		
+		<div align="center">
+			<div class="section_heading text-center">
+				<h2>Get In Touch</h2>
+			</div>
+			<form id="form1" name="form1" method="post" action="https://formspree.io/f/xdoraoye">
+
+				<div class="form-field">
+					<label for="c1" class="style1">Name</label>  
+					<input type="text" name="c1" placeholder="John Doe" id="c1" required="required" />
+				</div>
+				<div class="form-field">
+					<label for="c2" class="style1">Email Id</label>
+					<input type="email" name="c2" placeholder="john@example.com" id="c2" required="required" />
+				</div>
+				<div class="form-field">
+					<label for="c3" class="style1">Phone No</label>
+					<input type="text" name="c3" placeholder="0000000000" id="c3" title="only nos should be 10 digits"
+						maxlength="10" pattern="^\d{10}$" required="required" />
+				</div>
+				<div class="form-field">
+					<label for="c4" class="style1">Message</label> 
+					<textarea name="c4" id="c4" rows="4" cols="50" placeholder="How can we help?" required="required"></textarea>
+				</div><br>
+				<div class="button-container">
+					<input type="submit" onclick="sendmail()" class="btn karl-btn" name="submit"
+						value="submit" />
+				</div>
+			</form>
+		</div><br><br>
 
 		<footer class="footer_area">
-			<div class="container">
+			<div class="container-fluid px-5">
 				<div class="row">
 					<!-- Single Footer Area Start -->
-					<div class="col-12 col-md-6 col-lg-3">
+					<div class="col-12 col-md-6 col-lg-4">
 						<div class="single_footer_area">
 							<div class="footer-logo">
 								<img src="img/logot.png" alt="">
 							</div>
 							<div class="copywrite_text d-flex align-items-center">
-								<p>
-									Copyright &copy;
-									<script>
-										document
-												.write(new Date().getFullYear());
-									</script>
-									All rights reserved
-								</p>
+								<p>&copy; 2023 Threaded Heavens. All Rights Reserved.</p>
 							</div>
 						</div>
-					</div>
-
-					<!-- Single Footer Area Start -->
-					<div class="col-12 col-sm-6 col-md-3 col-lg-2">
-						<div class="single_footer_area">
-							<ul class="footer_widget_menu">
-								<li><a href="index.jsp">Home</a></li>
-								<li><a href="gsignin.jsp">My Profile</a></li>
-								<li><a href="contactus.jsp">Contact Us</a></li>
-							</ul>
-						</div>
-					</div>
-
-					<!-- Single Footer Area Start -->
-					<div class="col-12 col-sm-6 col-md-3 col-lg-2">
-						<!-- 	<div class="single_footer_area">
-							<ul class="footer_widget_menu">
-								<li><a href="#">Categories</a></li>
-								<li><a href="#">Salwar Kameez</a></li>
-								<li><a href="#">Lehenga</a></li>
-								<li><a href="#">Dress</a></li>
-								<li><a href="#">Kurti</a></li>
-								<li><a href="#">Ready To Wear Saree</a></li>
-								<li><a href="#">Skirt</a></li>
-							</ul>
-						</div> -->
-						<div class="footer_social_area">
-							<div class="icons">
-								<a href="#" class="icon1 icon--map"><i
-									class="fa-solid fa-location-dot fa-xl"></i></a>
-								<p class="responsive-font-example">Threaded Heavens | near sapna book house, 4th Block,
-									Jayanagar, Bengaluru, Karnataka 560041</p>
-							</div>
-							<div class="icons">
-								<a href="#" class="icon1 icon--phone"><i
-									class="fa-solid fa-phone fa-xl"></i></a>
-								<p class="responsive-font-example">500-123-4256</p>
-							</div>
-							<div class="icons">
-								<a href="#" class="icon1 icon--envelope"><i
-									class="fa-solid fa-envelope fa-xl"></i></a>
-								<p class="responsive-font-example">
-									<a class="a1" href="mailto:threadedheavens@gmail.com">mail
-										to : threadedheavens@gmail.com</a>
-								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="line"></div>
-				<!-- Footer Bottom Area Start -->
-				<div class="footer_bottom_area">
+										<div class="footer_bottom_area">
 					<div class="row">
 						<div class="footer_social_area">
 							<div class="social_icons">
@@ -395,13 +247,38 @@
 						</div>
 					</div>
 				</div>
+					</div>
+
+					<!-- Single Footer Area Start -->
+					<div class="col-12 col-sm-6 col-md-3 col-lg-4">
+						<div class="footer_social_area">
+							<div class="icons">
+								<a href="#" class="icon1 icon--map"><i
+									class="fa-solid fa-location-dot fa-xl"></i></a>
+								<p class="responsive-font-example">Threaded Heavens | near sapna book house, 4th Block,
+									Jayanagar, Bengaluru, Karnataka 560041</p>
+							</div>
+							<div class="icons">
+								<a href="#" class="icon1 icon--phone"><i
+									class="fa-solid fa-phone fa-xl"></i></a>
+								<p class="responsive-font-example">500-123-4256</p>
+							</div>
+							<div class="icons">
+								<a href="#" class="icon1 icon--envelope"><i
+									class="fa-solid fa-envelope fa-xl"></i></a>
+								<p class="responsive-font-example">
+									<a class="a1" href="mailto:threadedheavens@gmail.com">mail
+										to : threadedheavens@gmail.com</a>
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
 			</div>
 		</footer>
 	</div>
 
-	<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

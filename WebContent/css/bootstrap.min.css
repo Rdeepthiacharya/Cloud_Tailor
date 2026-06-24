@@ -1,6 +1,5 @@
 *, ::after, ::before {
-	box-sizing: border-box
-	font-family: sans-serif;
+	box-sizing: border-box;
 }
 
 html {
@@ -58,22 +57,21 @@ a {
 
 a:hover {
 	color: #0056b3;
-	text-decoration: underline
+	text-decoration: underline;
 }
 
-a:not ([href] ):not ([tabindex] ){
+a:not([href]):not([tabindex]) {
 	color: inherit;
-	text-decoration: none
+	text-decoration: none;
 }
 
-a:not ([href] ):not ([tabindex] ):focus, a:not ([href] ):not ([tabindex]
-	):hover {
+a:not([href]):not([tabindex]):focus, a:not([href]):not([tabindex]):hover {
 	color: inherit;
-	text-decoration: none
+	text-decoration: none;
 }
 
-a:not ([href] ):not ([tabindex] ):focus {
-	outline: 0
+a:not([href]):not([tabindex]):focus {
+	outline: 0;
 }
 
 img {
@@ -161,7 +159,7 @@ hr {
 	display: inline-block
 }
 
-.list-inline-item:not (:last-child ){
+.list-inline-item:not(:last-child ){
 	margin-right: .5rem
 }
 
@@ -1568,13 +1566,12 @@ hr {
 	opacity: .65
 }
 
-.btn:not ([disabled] ):not (.disabled ){
+.btn:not([disabled]):not(.disabled){
 	cursor: pointer
 }
 
-.btn:not ([disabled] ):not (.disabled ).active, .btn:not ([disabled] ):not
-	(.disabled ):active {
-	background-image: none
+.btn:not([disabled]):not(.disabled ).active, .btn:not([disabled]):not(.disabled):active {
+	background-image: none;
 }
 
 a.btn.disabled, fieldset[disabled] a.btn {
@@ -1602,16 +1599,14 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #007bff
 }
 
-.btn-primary:not ([disabled] ):not (.disabled ).active, .btn-primary:not
-	([disabled] ):not (.disabled ):active, .show>.btn-primary.dropdown-toggle
+.btn-primary:not([disabled] ):not(.disabled ).active, .btn-primary:not([disabled] ):not(.disabled ):active, .show>.btn-primary.dropdown-toggle
 	{
 	color: #fff;
 	background-color: #0062cc;
 	border-color: #005cbf
 }
 
-.btn-primary:not ([disabled] ):not (.disabled ).active:focus,
-	.btn-primary:not ([disabled] ):not (.disabled ):active:focus, .show>.btn-primary.dropdown-toggle:focus
+.btn-primary:not([disabled] ):not(.disabled ).active:focus,.btn-primary:not([disabled] ):not(.disabled ):active:focus, .show>.btn-primary.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(0, 123, 255, .5)
 }
@@ -1637,16 +1632,14 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #868e96
 }
 
-.btn-secondary:not ([disabled] ):not (.disabled ).active, .btn-secondary:not
-	([disabled] ):not (.disabled ):active, .show>.btn-secondary.dropdown-toggle
+.btn-secondary:not([disabled] ):not(.disabled ).active, .btn-secondary:not([disabled] ):not(.disabled ):active, .show>.btn-secondary.dropdown-toggle
 	{
 	color: #fff;
 	background-color: #6c757d;
 	border-color: #666e76
 }
 
-.btn-secondary:not ([disabled] ):not (.disabled ).active:focus,
-	.btn-secondary:not ([disabled] ):not (.disabled ):active:focus, .show>.btn-secondary.dropdown-toggle:focus
+.btn-secondary:not([disabled] ):not(.disabled ).active:focus,.btn-secondary:not([disabled] ):not(.disabled ):active:focus, .show>.btn-secondary.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(134, 142, 150, .5)
 }
@@ -1672,16 +1665,14 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #28a745
 }
 
-.btn-success:not ([disabled] ):not (.disabled ).active, .btn-success:not
-	([disabled] ):not (.disabled ):active, .show>.btn-success.dropdown-toggle
+.btn-success:not([disabled] ):not(.disabled ).active, .btn-success:not([disabled] ):not(.disabled ):active, .show>.btn-success.dropdown-toggle
 	{
 	color: #fff;
 	background-color: #1e7e34;
 	border-color: #1c7430
 }
 
-.btn-success:not ([disabled] ):not (.disabled ).active:focus,
-	.btn-success:not ([disabled] ):not (.disabled ):active:focus, .show>.btn-success.dropdown-toggle:focus
+.btn-success:not([disabled]):not(.disabled ).active:focus,.btn-success:not([disabled] ):not(.disabled ):active:focus, .show>.btn-success.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(40, 167, 69, .5)
 }
@@ -1707,17 +1698,15 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #17a2b8
 }
 
-.btn-info:not ([disabled] ):not (.disabled ).active, .btn-info:not ([disabled]
-	):not (.disabled ):active, .show>.btn-info.dropdown-toggle {
+.btn-info:not([disabled] ):not(.disabled ).active, .btn-info:not([disabled]):not(.disabled ):active, .show>.btn-info.dropdown-toggle {
 	color: #fff;
 	background-color: #117a8b;
-	border-color: #10707f
+	border-color: #10707f;
 }
 
-.btn-info:not ([disabled] ):not (.disabled ).active:focus, .btn-info:not
-	([disabled] ):not (.disabled ):active:focus, .show>.btn-info.dropdown-toggle:focus
+.btn-info:not([disabled] ):not(.disabled ).active:focus, .btn-info:not([disabled] ):not(.disabled ):active:focus, .show>.btn-info.dropdown-toggle:focus
 	{
-	box-shadow: 0 0 0 .2rem rgba(23, 162, 184, .5)
+	box-shadow: 0 0 0 .2rem rgba(23, 162, 184, .5);
 }
 
 .btn-warning {
@@ -1741,16 +1730,14 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #ffc107
 }
 
-.btn-warning:not ([disabled] ):not (.disabled ).active, .btn-warning:not
-	([disabled] ):not (.disabled ):active, .show>.btn-warning.dropdown-toggle
+.btn-warning:not([disabled] ):not(.disabled ).active, .btn-warning:not([disabled] ):not(.disabled ):active, .show>.btn-warning.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #d39e00;
 	border-color: #c69500
 }
 
-.btn-warning:not ([disabled] ):not (.disabled ).active:focus,
-	.btn-warning:not ([disabled] ):not (.disabled ):active:focus, .show>.btn-warning.dropdown-toggle:focus
+.btn-warning:not([disabled] ):not(.disabled ).active:focus,.btn-warning:not([disabled] ):not(.disabled ):active:focus, .show>.btn-warning.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(255, 193, 7, .5)
 }
@@ -1776,15 +1763,13 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #dc3545
 }
 
-.btn-danger:not ([disabled] ):not (.disabled ).active, .btn-danger:not ([disabled]
-	):not (.disabled ):active, .show>.btn-danger.dropdown-toggle {
+.btn-danger:not([disabled] ):not(.disabled ).active, .btn-danger:not([disabled]):not(.disabled ):active, .show>.btn-danger.dropdown-toggle {
 	color: #fff;
 	background-color: #bd2130;
 	border-color: #b21f2d
 }
 
-.btn-danger:not ([disabled] ):not (.disabled ).active:focus, .btn-danger:not
-	([disabled] ):not (.disabled ):active:focus, .show>.btn-danger.dropdown-toggle:focus
+.btn-danger:not([disabled] ):not(.disabled ).active:focus, .btn-danger:not([disabled] ):not(.disabled ):active:focus, .show>.btn-danger.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(220, 53, 69, .5)
 }
@@ -1810,15 +1795,13 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #f8f9fa
 }
 
-.btn-light:not ([disabled] ):not (.disabled ).active, .btn-light:not ([disabled]
-	):not (.disabled ):active, .show>.btn-light.dropdown-toggle {
+.btn-light:not([disabled] ):not(.disabled ).active, .btn-light:not([disabled]):not(.disabled ):active, .show>.btn-light.dropdown-toggle {
 	color: #212529;
 	background-color: #dae0e5;
 	border-color: #d3d9df
 }
 
-.btn-light:not ([disabled] ):not (.disabled ).active:focus, .btn-light:not
-	([disabled] ):not (.disabled ):active:focus, .show>.btn-light.dropdown-toggle:focus
+.btn-light:not([disabled] ):not(.disabled ).active:focus, .btn-light:not([disabled] ):not(.disabled ):active:focus, .show>.btn-light.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(248, 249, 250, .5)
 }
@@ -1844,15 +1827,13 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	border-color: #343a40
 }
 
-.btn-dark:not ([disabled] ):not (.disabled ).active, .btn-dark:not ([disabled]
-	):not (.disabled ):active, .show>.btn-dark.dropdown-toggle {
+.btn-dark:not([disabled] ):not(.disabled ).active, .btn-dark:not([disabled]):not(.disabled ):active, .show>.btn-dark.dropdown-toggle {
 	color: #fff;
 	background-color: #1d2124;
 	border-color: #171a1d
 }
 
-.btn-dark:not ([disabled] ):not (.disabled ).active:focus, .btn-dark:not
-	([disabled] ):not (.disabled ):active:focus, .show>.btn-dark.dropdown-toggle:focus
+.btn-dark:not([disabled] ):not(.disabled ).active:focus, .btn-dark:not([disabled] ):not(.disabled ):active:focus, .show>.btn-dark.dropdown-toggle:focus
 	{
 	box-shadow: 0 0 0 .2rem rgba(52, 58, 64, .5)
 }
@@ -1879,8 +1860,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-primary:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-primary:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-primary.dropdown-toggle
+.btn-outline-primary:not([disabled] ):not(.disabled ).active,.btn-outline-primary:not([disabled] ):not(.disabled ):active, .show>.btn-outline-primary.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #007bff;
@@ -1910,8 +1890,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-secondary:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-secondary:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-secondary.dropdown-toggle
+.btn-outline-secondary:not([disabled] ):not(.disabled ).active,.btn-outline-secondary:not([disabled] ):not(.disabled ):active, .show>.btn-outline-secondary.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #868e96;
@@ -1941,8 +1920,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-success:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-success:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-success.dropdown-toggle
+.btn-outline-success:not([disabled] ):not(.disabled ).active,.btn-outline-success:not([disabled] ):not(.disabled ):active, .show>.btn-outline-success.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #28a745;
@@ -1972,8 +1950,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-info:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-info:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-info.dropdown-toggle
+.btn-outline-info:not([disabled] ):not(.disabled ).active,.btn-outline-info:not([disabled] ):not(.disabled ):active, .show>.btn-outline-info.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #17a2b8;
@@ -2003,8 +1980,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-warning:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-warning:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-warning.dropdown-toggle
+.btn-outline-warning:not([disabled] ):not(.disabled ).active,.btn-outline-warning:not([disabled] ):not(.disabled ):active, .show>.btn-outline-warning.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #ffc107;
@@ -2034,8 +2010,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-danger:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-danger:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-danger.dropdown-toggle
+.btn-outline-danger:not([disabled] ):not(.disabled ).active,.btn-outline-danger:not([disabled] ):not(.disabled ):active, .show>.btn-outline-danger.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #dc3545;
@@ -2065,8 +2040,7 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-light:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-light:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-light.dropdown-toggle
+.btn-outline-light:not([disabled] ):not(.disabled ).active,.btn-outline-light:not([disabled] ):not(.disabled ):active, .show>.btn-outline-light.dropdown-toggle
 	{
 	color: #fff;
 	background-color: #f8f9fa;
@@ -2096,13 +2070,12 @@ a.btn.disabled, fieldset[disabled] a.btn {
 	background-color: transparent
 }
 
-.btn-outline-dark:not ([disabled] ):not (.disabled ).active,
-	.btn-outline-dark:not ([disabled] ):not (.disabled ):active, .show>.btn-outline-dark.dropdown-toggle
+.btn-outline-dark:not([disabled] ):not(.disabled ).active,.btn-outline-dark:not([disabled] ):not(.disabled ):active, .show>.btn-outline-dark.dropdown-toggle
 	{
 	color: #212529;
 	background-color: #343a40;
 	border-color: #343a40;
-	box-shadow: 0 0 0 .2rem rgba(52, 58, 64, .5)
+	box-shadow: 0 0 0 .2rem rgba(52, 58, 64, .5);
 }
 
 .btn-link {
@@ -2415,16 +2388,14 @@ tbody.collapse.show {
 	margin-left: 0
 }
 
-.btn-group>.btn-group:not (:last-child )>.btn, .btn-group>.btn:not (:last-child
-	):not (.dropdown-toggle ){
+.btn-group>.btn-group:not(:last-child )>.btn, .btn-group>.btn:not(:last-child):not(.dropdown-toggle ){
 	border-top-right-radius: 0;
-	border-bottom-right-radius: 0
+	border-bottom-right-radius: 0;
 }
 
-.btn-group>.btn-group:not (:first-child )>.btn, .btn-group>.btn:not (:first-child
-	){
+.btn-group>.btn-group:not(:first-child )>.btn, .btn-group>.btn:not(:first-child){
 	border-top-left-radius: 0;
-	border-bottom-left-radius: 0
+	border-bottom-left-radius: 0;
 }
 
 .dropdown-toggle-split {
@@ -2472,16 +2443,16 @@ tbody.collapse.show {
 	margin-left: 0
 }
 
-.btn-group-vertical>.btn-group:not (:last-child )>.btn,
-	.btn-group-vertical>.btn:not (:last-child ):not (.dropdown-toggle ){
+.btn-group-vertical>.btn-group:not(:last-child)>.btn,
+.btn-group-vertical>.btn:not(:last-child):not(.dropdown-toggle) {
 	border-bottom-right-radius: 0;
-	border-bottom-left-radius: 0
+	border-bottom-left-radius: 0;
 }
 
-.btn-group-vertical>.btn-group:not (:first-child )>.btn,
-	.btn-group-vertical>.btn:not (:first-child ){
+.btn-group-vertical>.btn-group:not(:first-child)>.btn,
+.btn-group-vertical>.btn:not(:first-child) {
 	border-top-left-radius: 0;
-	border-top-right-radius: 0
+	border-top-right-radius: 0;
 }
 
 .btn-group-toggle>.btn, .btn-group-toggle>.btn-group>.btn {
@@ -2528,17 +2499,16 @@ tbody.collapse.show {
 	.input-group .form-control+.form-control {
 	margin-left: -1px
 }
-
-.input-group .custom-select:not (:last-child ), .input-group .form-control:not
-	(:last-child ){
+.input-group .custom-select:not(:last-child), 
+.input-group .form-control:not(:last-child) {
 	border-top-right-radius: 0;
-	border-bottom-right-radius: 0
+	border-bottom-right-radius: 0;
 }
 
-.input-group .custom-select:not (:first-child ), .input-group .form-control:not
-	(:first-child ){
+.input-group .custom-select:not(:first-child), 
+.input-group .form-control:not(:first-child) {
 	border-top-left-radius: 0;
-	border-bottom-left-radius: 0
+	border-bottom-left-radius: 0;
 }
 
 .input-group .custom-file {
@@ -2547,21 +2517,19 @@ tbody.collapse.show {
 	display: flex;
 	-webkit-box-align: center;
 	-ms-flex-align: center;
-	align-items: center
+	align-items: center;
 }
 
-.input-group .custom-file:not (:last-child ) .custom-file-control,
-	.input-group .custom-file:not (:last-child ) .custom-file-control::before
-	{
+.input-group .custom-file:not(:last-child) .custom-file-control,
+.input-group .custom-file:not(:last-child) .custom-file-control::before {
 	border-top-right-radius: 0;
-	border-bottom-right-radius: 0
+	border-bottom-right-radius: 0;
 }
 
-.input-group .custom-file:not (:first-child ) .custom-file-control,
-	.input-group .custom-file:not (:first-child ) .custom-file-control::before
-	{
+.input-group .custom-file:not(:first-child) .custom-file-control,
+.input-group .custom-file:not(:first-child) .custom-file-control::before {
 	border-top-left-radius: 0;
-	border-bottom-left-radius: 0
+	border-bottom-left-radius: 0; /* Added missing property and semicolon */
 }
 
 .input-group-append, .input-group-prepend {
@@ -2613,22 +2581,12 @@ tbody.collapse.show {
 	margin-top: 0
 }
 
-.input-group>.input-group-append:last-child>.btn:not (:last-child ):not
-	(.dropdown-toggle ), .input-group>.input-group-append:last-child>.input-group-text:not
-	(:last-child ), .input-group>.input-group-append:not (:last-child )>.btn,
-	.input-group>.input-group-append:not (:last-child )>.input-group-text,
-	.input-group>.input-group-prepend>.btn, .input-group>.input-group-prepend>.input-group-text
-	{
-	border-top-right-radius: 0;
-	border-bottom-right-radius: 0
-}
-
-.input-group>.input-group-append>.btn, .input-group>.input-group-append>.input-group-text,
-	.input-group>.input-group-prepend:first-child>.btn:not (:first-child ),
-	.input-group>.input-group-prepend:first-child>.input-group-text:not (:first-child
-	), .input-group>.input-group-prepend:not (:first-child )>.btn,
-	.input-group>.input-group-prepend:not (:first-child )>.input-group-text
-	{
+.input-group>.input-group-append>.btn, 
+.input-group>.input-group-append>.input-group-text,
+.input-group>.input-group-prepend:first-child>.btn:not(:first-child),
+.input-group>.input-group-prepend:first-child>.input-group-text:not(:first-child), 
+.input-group>.input-group-prepend:not(:first-child)>.btn,
+.input-group>.input-group-prepend:not(:first-child)>.input-group-text {
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0
 }
@@ -2780,10 +2738,10 @@ tbody.collapse.show {
 	background-color: #fff
 }
 
-.custom-select[multiple], .custom-select[size]:not ([size="1"] ){
+.custom-select[multiple], .custom-select[size]:not([size="1"]) {
 	height: auto;
 	padding-right: .75rem;
-	background-image: none
+	background-image: none;
 }
 
 .custom-select:disabled {
@@ -3061,7 +3019,7 @@ tbody.collapse.show {
 	text-decoration: none
 }
 
-.navbar-toggler:not ([disabled] ):not (.disabled ){
+.navbar-toggler:not([disabled] ):not(.disabled ){
 	cursor: pointer
 }
 
@@ -3678,17 +3636,15 @@ tbody.collapse.show {
 		border-bottom-right-radius: .25rem;
 		border-bottom-left-radius: .25rem
 	}
-	.card-group>.card:not (:first-child ):not (:last-child ):not (:only-child
-		){
-		border-radius: 0
-	}
-	.card-group>.card:not (:first-child ):not (:last-child ):not (:only-child
-		) .card-footer, .card-group>.card:not (:first-child ):not (:last-child
-		):not (:only-child ) .card-header, .card-group>.card:not (:first-child
-		):not (:last-child ):not (:only-child ) .card-img-bottom, .card-group>.card:not
-		(:first-child ):not (:last-child ):not (:only-child ) .card-img-top {
-		border-radius: 0
-	}
+.card-group>.card:not(:first-child):not(:last-child):not(:only-child) {
+	border-radius: 0
+}
+
+.card-group>.card:not(:first-child):not(:last-child):not(:only-child) .card-footer, 
+.card-group>.card:not(:first-child):not(:last-child):not(:only-child) .card-header, 
+.card-group>.card:not(:first-child):not(:last-child):not(:only-child) .card-img-bottom, 
+.card-group>.card:not(:first-child):not(:last-child):not(:only-child) .card-img-top {
+	border-radius: 0
 }
 
 .card-columns .card {
@@ -3850,8 +3806,7 @@ tbody.collapse.show {
 	color: #040505
 }
 
-@
--webkit-keyframes progress-bar-stripes {
+@-webkit-keyframes progress-bar-stripes {
 	from {background-position: 1rem 0
 }
 
@@ -3860,8 +3815,7 @@ to {
 }
 
 }
-@
-keyframes progress-bar-stripes {
+@keyframes progress-bar-stripes {
 	from {background-position: 1rem 0
 }
 
@@ -4194,16 +4148,18 @@ a.list-group-item-dark.active, button.list-group-item-dark.active {
 	opacity: .75
 }
 
-.close:not ([disabled] ):not (.disabled ){
+.close:not([disabled] ):not(.disabled ){
 	cursor: pointer
 }
 
 button.close {
-	padding: 0;
-	background-color: transparent;
-	border: 0;
-	-webkit-appearance: none
+  padding: 0;
+  background-color: transparent;
+  border: 0;
+  -webkit-appearance: none;
+  appearance: none;
 }
+
 
 .modal-open {
 	overflow: hidden
@@ -4340,11 +4296,11 @@ button.close {
 	border-top: 1px solid #e9ecef
 }
 
-.modal-footer>:not (:first-child ){
+.modal-footer>:not(:first-child ){
 	margin-left: .25rem
 }
 
-.modal-footer>:not (:last-child ){
+.modal-footer>:not(:last-child ){
 	margin-right: .25rem
 }
 
@@ -4714,11 +4670,8 @@ button.close {
 	transform: translateX(0)
 }
 
-@
-supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d
-	)){ .
-	carousel-item-next
-		.carousel-item-left,.carousel-item-prev.carousel-item-right{-webkit-transform:
+@supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d)){
+	.carousel-item-next.carousel-item-left,.carousel-item-prev.carousel-item-right{-webkit-transform:
 		translate3d(0, 0, 0);
 	transform: translate3d(0, 0, 0)
 }
@@ -4729,10 +4682,8 @@ supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d
 	transform: translateX(100%)
 }
 
-@
-supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d
-	)){ .
-	active .carousel-item-right,.carousel-item-next{-webkit-transform:
+@supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d)){ 
+	.active .carousel-item-right,.carousel-item-next{-webkit-transform:
 		translate3d(100%, 0, 0);
 	transform: translate3d(100%, 0, 0)
 }
@@ -4743,10 +4694,8 @@ supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d
 	transform: translateX(-100%)
 }
 
-@
-supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d
-	)){ .
-	active .carousel-item-left,.carousel-item-prev{-webkit-transform:
+@supports ((-webkit-transform-style:preserve-3d ) or (transform-style:preserve-3d)){
+	.active .carousel-item-left,.carousel-item-prev{-webkit-transform:
 		translate3d(-100%, 0, 0);
 	transform: translate3d(-100%, 0, 0)
 }
@@ -6118,13 +6067,15 @@ a.bg-dark:focus, a.bg-dark:hover, button.bg-dark:focus, button.bg-dark:hover
 	z-index: 1030
 }
 
-@supports ((position:-webkit-sticky ) or (position:sticky )){ .
-	sticky-top {position: -webkit-sticky;
-	position: sticky;
-	top: 0;
-	z-index: 1020
+@supports ((position: -webkit-sticky) or (position: sticky)) {
+  .sticky-top {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+  }
 }
-}
+
 .sr-only {
 	position: absolute;
 	width: 1px;

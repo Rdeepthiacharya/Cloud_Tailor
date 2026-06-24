@@ -7,11 +7,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -22,24 +18,7 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-			<div class="main_header_area ">
-				<div class="row h-100">
-					<div class="col-12 d-md-flex justify-content-between">
-						<div class="header-social-area">
-							<!-- Logo Area -->
-							<div class="top_logo">
-								<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-							</div>
-						</div>
-						<!-- Menu Area -->
-						<div class="main-menu-area">
-							<nav class="navbar navbar-expand-lg align-items-start">
-								<jsp:include page="adminheader.jsp"></jsp:include>
-							</nav>
-						</div>
-					</div>
-				</div>
-			</div>
+			<jsp:include page="adminheader.jsp"></jsp:include>
 		</header>
 
 		<div class="section_heading text-center">
@@ -48,8 +27,7 @@
 
 		<form id="form1" name="form1" method="post" action="">
 			<div class="form-field">
-				<div align="left" class="style1">Product ID</div>
-				<div align="left">
+				<div align="right" class="style1">Product ID</div>
 					<%@page import="dbconnection.Dbconnection"%>
 					<%
 						String s2 = "", s3 = "", s4 = "", s5 = "", s6 = "", s7 = "", s8 = "", s = "";
@@ -81,20 +59,15 @@
 				out.println(e);
 			}%>" />
 				</div>
-			</div>
 
 			<div class="form-field">
-				<div align="left" class="style1">Description</div>
-				<div align="left">
+				<div align="right" class="style1">Description</div>
 					<input name="t2" type="text" id="t2" value="<%out.println(s2);%>" />
-				</div>
 			</div>
 
 			<div class="form-field">
-				<div align="left" class="style1">Rate</div>
-				<div align="left">
+				<div align="right" class="style1">Rate</div>
 					<input name="t3" type="text" id="t3" value="<%out.println(s3);%>" />
-				</div>
 			</div>
 		  
               	<div class="form-field"><div align="left" class="style1">Photo</div>
@@ -105,32 +78,26 @@
 								width="150px" alt="Product Image">
                                                 </div> </div>                 
 			<div class="form-field">
-				<div align="left" class="style1">Category</div>
-				<div align="left">
+				<div align="right" class="style1">Category</div>	
 				<input name="t5" type="text" id="t5" value="<%out.println(s4);%>" />
-				</div>
 			</div>
 
 			<div class="form-field">
-				<div align="left" class="style1">GST %</div>
-				<div align="left">
+				<div align="right" class="style1">GST %</div>
 					<input name="t6" type="text" id="t6" value="<%out.println(s6);%>" />
-				</div>
 			</div><br>
 
 			<div class="form-field">
-				<div align="left">Size</div>
+				<div align="left" class="style1">Size</div>
 				<div align="left">
-					&nbsp; M<input type="checkbox" name="t7" id="t7" value="M" />
-					&nbsp; L<input type="checkbox" name="t7" id="t7" value="L" />
-					&nbsp; XL<input type="checkbox" name="t7" id="t7" value="XL" />
+					M&nbsp;<input type="checkbox" name="t7" id="t7" value="M" />
+					&nbsp;&nbsp;&nbsp;&nbsp; L&nbsp;<input type="checkbox" name="t7" id="t7" value="L" />
+					&nbsp;&nbsp;&nbsp;&nbsp; XL&nbsp;<input type="checkbox" name="t7" id="t7" value="XL" />
 				</div>
 			</div>
 			<div class="form-field">
-				<div align="left" class="style1">Stock</div>
-				<div align="left">
+				<div align="right" class="style1">Stock</div>
 					<input name="t8" id="t8" type="number"  min="0" value="<%out.println(s8);%>" required="required" />
-				</div>
 			</div>
 			<br>
 			<br>
@@ -147,14 +114,14 @@
 			try {
 				if (request.getParameter("Submit") != null) {
 					Connection con = Dbconnection.getConnection();
-					String t1 = request.getParameter("t1").trim();
-					String t2 = request.getParameter("t2").trim();
-					String t3 = request.getParameter("t3").trim();
-					String t4 = request.getParameter("t4").trim();
-					String t5 = request.getParameter("t5").trim();
-					String t6 = request.getParameter("t6").trim();
-					String t7 = request.getParameter("t7").trim();
-					String t8 = request.getParameter("t8").trim();
+					String t1 = request.getParameter("t1") != null ? request.getParameter("t1").trim() : "";
+					String t2 = request.getParameter("t2") != null ? request.getParameter("t2").trim() : "";
+					String t3 = request.getParameter("t3") != null ? request.getParameter("t3").trim() : "";
+					String t4 = request.getParameter("t4") != null ? request.getParameter("t4").trim() : "";
+					String t5 = request.getParameter("t5") != null ? request.getParameter("t5").trim() : "";
+					String t6 = request.getParameter("t6") != null ? request.getParameter("t6").trim() : "";
+					String t7 = request.getParameter("t7") != null ? request.getParameter("t7").trim() : "";
+					String t8 = request.getParameter("t8") != null ? request.getParameter("t8").trim() : "";
 					Statement stmt = con.createStatement();
 
 					String s1 = "Update product set pdesc=" + "'" + t2 + "'" + ",rate=" + "'" + t3 + "'" + ",gst=" + "'"
@@ -164,9 +131,6 @@
 
 					con.close();
 					out.println("<h1>Successfully Updated</h1>");
-				}else
-				{
-				out.println("<h1>Something Wrong</h1>");			
 				}
 			} catch (Exception e) {
 				out.println("Exception occured" + e);
@@ -179,9 +143,7 @@
 	</footer>
 	</div>
 
-<!-- jQuery -->
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

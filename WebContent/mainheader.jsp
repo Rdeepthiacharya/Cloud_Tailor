@@ -7,11 +7,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -20,42 +16,80 @@
 </head>
 <body>
 	<!-- Menu Area -->
-	<div class="main-menu-area">
-		<nav class="navbar navbar-expand-lg align-items-start">
+	<div class="main_header_area ">
+		<div class="row h-100">
+			<div class="col-12 d-md-flex justify-content-between">
+				<div class="header-social-area">
+					<!-- Logo Area -->
+					<div class="top_logo">
+						<a href="index.jsp"><img src="img/logot.png" alt="" style="max-width: 120px; height: auto;"></a>
+					</div>
+				</div>
+				<!-- Menu Area -->
+				<div class="main-menu-area">
+					<nav class="navbar navbar-expand-lg align-items-start">
 
-			<button class="navbar-toggler" type="button" data-toggle="collapse"
-				data-target="#karl-navbar" aria-controls="karl-navbar"
-				aria-expanded="false" aria-label="Toggle navigation">
-				<span class="navbar-toggler-icon"><i class="fa-solid fa-bars"></i></span>
-			</button>
+						<button class="navbar-toggler" type="button"
+							data-toggle="collapse" data-target="#karl-navbar"
+							aria-controls="karl-navbar" aria-expanded="false"
+							aria-label="Toggle navigation">
+							<span class="navbar-toggler-icon"><i
+								class="fa-solid fa-bars"></i></span>
+						</button>
 
-			<div class="collapse navbar-collapse align-items-start collapse"
-				id="karl-navbar">
-				<ul class="navbar-nav animated" id="nav">
-					<li class="nav-item active"><a class="nav-link"
-						href="index.jsp">Home</a></li>
-					<li class="nav-item dropdown"><a
-						class="nav-link dropdown-toggle" href="#" id="karlDropdown"
-						role="button" data-toggle="dropdown" aria-haspopup="true"
-						aria-expanded="false">Login</a>
+						<div class="collapse navbar-collapse align-items-start collapse"
+							id="karl-navbar">
+							<ul class="navbar-nav animated" id="nav">
+								<li class="nav-item active"><a class="nav-link"
+									href="index.jsp">Home</a></li>
+								<li class="nav-item dropdown"><a
+									class="nav-link dropdown-toggle" href="#" id="karlDropdown"
+									role="button" data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false">Product</a>
 
-						<div class="dropdown">
+									<div class="dropdown">
 
-							<div class="dropdown-content">
-								<a class="nav-link" href="gsignup.jsp">Guest Signup</a> <a
-									class="nav-link" href="gsignin.jsp">Guest Signin</a> <a
-									class="nav-link" href="adminsignin.jsp">Admin Login</a>
-							</div>
-						</div></li>
-					<li class="nav-item"><a class="nav-link" href="contactus.jsp">Contact Us</a></li>
-				</ul>
+										<div class="dropdown-content">
+											 <a class="nav-link" href="ethnicwear.jsp">Ethnic Collection</a>
+  											  <a class="nav-link" href="partywear.jsp">Party Collection</a>
+   											  <a class="nav-link" href="casualwear.jsp">Casual Collection</a>
+   											  <a class="nav-link" href="rentaldress.jsp">Dress Rentals</a>
+    										  <a class="nav-link" href="customized.jsp">Custom Designs</a>
+										</div>
+									</div></li>
+								<li class="nav-item dropdown"><a
+									class="nav-link dropdown-toggle" href="#" id="karlDropdown"
+									role="button" data-toggle="dropdown" aria-haspopup="true"
+									aria-expanded="false">Login</a>
+
+									<div class="dropdown">
+
+										<div class="dropdown-content">
+											<a class="nav-link" href="gsignup.jsp">Register</a> <a
+												class="nav-link" href="gsignin.jsp">Login</a> <a
+												class="nav-link" href="adminsignin.jsp">Admin Login</a>
+										</div>
+									</div></li>
+							</ul>
+						</div>
+					</nav>
+				</div>
 			</div>
-		</nav>
+		</div>
 	</div>
-
-<!-- jQuery -->
+	<section class="top-discount-area d-md-flex align-items-center">
+		<div class="single-discount-area">
+			<h5>Quality Product</h5>
+		</div>
+		<div class="single-discount-area">
+			<h5>FREE SHIPPING &amp; RETURNS</h5>
+		</div>
+		<div class="single-discount-area">
+			<h5>24/7 LIVE SUPPORT</h5>
+		</div>
+	</section>
+	
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

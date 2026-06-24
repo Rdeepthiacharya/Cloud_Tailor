@@ -1,4 +1,4 @@
-<%@ page contentType="text/html; charset=utf-8" language="java"
+	<%@ page contentType="text/html; charset=utf-8" language="java"
 	import="java.sql.*,java.util.*" errorPage=""%>
 <%@page import="dbconnection.Dbconnection"%>
 <!DOCTYPE html>
@@ -8,11 +8,7 @@
 <title>Cloud Tailor</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="">
-
-<!-- Favicon  -->
 <link rel="icon" type="image/x-icon" href="img/favicon.ico">
-
-<!-- CSS -->
 <link rel="stylesheet" href="css/core-style.css">
 <link rel="stylesheet" href="css/stylefinal.css">
 <link rel="stylesheet" href="css/responsive.css">
@@ -27,23 +23,7 @@
 <body>
 	<div id="wrapper">
 		<header class="header_area">
-		<div class="main_header_area ">
-			<div class="row h-100">
-				<div class="col-12 d-md-flex justify-content-between">
-					<div class="header-social-area">
-						<!-- Logo Area -->
-						<div class="top_logo">
-							<a href="index.jsp"><img src="img/logot.png" alt=""></a>
-						</div>
-					</div>
-					<!-- Menu Area -->
-					<div class="main-menu-area">
-						<nav class="navbar navbar-expand-lg align-items-start"> <jsp:include
-							page="userheader.jsp"></jsp:include> </nav>
-					</div>
-				</div>
-			</div>
-		</div>
+			<jsp:include page="userheader.jsp"></jsp:include>
 		</header>
 		<br> <br>					
 						<div class="section_heading text-center">
@@ -53,7 +33,7 @@
 						<div>
 						<form action="" method="post" name="form1" id="form1">
 							<div class="form-field">
-								<div align="right" class="style1">ID</div>&nbsp;
+								<div align="right" class="style1">ID</div>
 								<input type="text" id="cs" name="cs"
 									value="<%@page import="dbconnection.Dbconnection"%><%try {
 				Connection con = Dbconnection.getConnection();
@@ -67,7 +47,7 @@
 				}
 
 				String s = "";
-				s = "CS-" + s.valueOf(count);
+				s = "CS-" + String.valueOf(count);
 				out.println(s.trim());
 			} catch (Exception e) {
 				out.println("Exception occured" + e);
@@ -75,39 +55,38 @@
 							</div>
 
 							<div class="form-field">
-								<div align="right" class="style1">Name</div>&nbsp;
+								<div align="right" class="style1">Name</div>
 									<input type="text" name="cs2" id="cs2"
 										value="<%String name = (String) session.getAttribute("fname");
 			out.println(name);%>" />
 							</div>
-			<br>
+
 				<div class="form-field">
-					<div align="right" class="style1">Emailid</div>&nbsp;
+					<div align="right" class="style1">Email Id</div>
 					<input type="email" name="cs3" id="cs3"
 						value="<%String em = (String) session.getAttribute("emailid");
 			out.println(em);%>" />
-				</div><br>
+				</div>
 
 			<div class="form-field">
-				<div align="right" class="style1">Address</div>&nbsp;	
+				<div align="right" class="style1">Address</div>	
 				<input type="text" name="cs4" id="cs4"
 					value="<%String ad = (String) session.getAttribute("addr");
 			out.println(ad);%>" />
-			</div><br>
+			</div>
 
 		<div class="form-field">
-			<div align="right" class="style1">Mobile no</div>&nbsp;
+			<div align="right" class="style1">Mobile no</div>
 				<input type="text" name="cs5" id="cs5"
 					value="<%String mb = (String) session.getAttribute("mobile");
 			out.println(mb);%>" />
-			</div><br>
+			</div>
 
 		<div class="form-field">
-			<div align="right">Image Upload</div>
-			&nbsp;&nbsp;<img src="" id="img_url" alt="your image"> <input
+			<div align="left" class="style1">Image Upload</div>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+			<div align="left"><img src="" id="img_url" alt="your image"> <input
 				type="file" name="cs6" id="img_file" onChange="img_pathUrl(this);" />
-		</div>
-		<br>
+		</div></div>
 
 		<div class="form-field">
 			<div align="right" class="style1">Materials</div>
@@ -116,7 +95,6 @@
 				<option value="upcycling">Upcycling</option>
 			</select>
 		</div>
-		<br>
 
 		<div class="form-field">
 			<div align="right" class="style1">Accessories</div>
@@ -128,13 +106,12 @@
 				<option value="cloth belt">Cloth belt</option>
 			</select>
 		</div>
-		<br>
 
 		<div class="form-field">
 			<div align="right" class="style1">Requirements</div>
 			<textarea name="cs9" id="cs9" required="required"></textarea>
 		</div>
-		<br>
+
 		<div class="form-field">
 			<div align="right" class="style1">Date</div>
 			<input type="text" name="cs10" id="textfield10"
@@ -160,7 +137,7 @@
 			date = month + "/" + dayofmonth + "/" + year + "  " + dot;
 			out.println(date);%>"
 				readonly="readonly" />
-		</div><br><br>
+		</div><br>
 		<div class="button-container">
 			<input type="submit" class="btn karl-btn" name="Submit" id="Login"
 				value="Submit" />
@@ -185,7 +162,10 @@
 							String t9 = request.getParameter("cs9").trim();
 							String t10 = request.getParameter("cs10").trim();
 
-							PreparedStatement pstmt = con.prepareStatement("insert into custom values(?,?,?,?,?,?,?,?,?,?,?)");
+							PreparedStatement pstmt = con.prepareStatement(
+								"insert into custom(Id, Name, Emailid, Address, Mobile, Images, Material, Accessories, Requirement, Dates, Status) " +
+								"values(?,?,?,?,?,?,?,?,?,?,?)"
+							);
 							pstmt.setString(1, t1);
 							pstmt.setString(2, t2);
 							pstmt.setString(3, t3);
@@ -195,13 +175,19 @@
 							pstmt.setString(7, t7);
 							pstmt.setString(8, t8);
 							pstmt.setString(9, t9);
-							pstmt.setString(10, t10);
+							
+							// Safely set the current date into the DATE column
+							pstmt.setDate(10, new java.sql.Date(System.currentTimeMillis()));
+							
 							pstmt.setString(11, "ORDERED");
 							pstmt.executeUpdate();
+							
+							pstmt.close();
+							con.close();
 							out.println("<h1 style='color:red'>SUCCESFULLY ORDERED</h1>");
 
 						} catch (Exception e) {
-							out.println("Exception occured" + e);
+							out.println("Exception occured: " + e);
 						}
 					}
 				%>
@@ -211,9 +197,8 @@
 		<footer class="footer_area"> <jsp:include page="footer.jsp"></jsp:include>
 		</footer>
 	</div>
-<!-- jQuery -->
+
 	<script src="js/jquery/jquery-2.2.4.min.js"></script>
-	<!-- js -->
 	<script src="js/bootstrap.min.js"></script>
 	<script src="js/plugins.js"></script>
 	<script src="js/active.js"></script>

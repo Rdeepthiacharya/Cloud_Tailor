@@ -1,10 +1,4 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
 package dbconnection;
-
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -14,10 +8,6 @@ import java.io.OutputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 
-/**
- *
- * @author java2
- */
 public class Dbconnection {
 
 	public static Connection getConnection() {
@@ -32,11 +22,21 @@ public class Dbconnection {
 	}
 
 	public static String GetSourcePath() {
-		return "C:\\Users\\rdeep\\OneDrive\\Desktop\\Images\\";
+		String base = System.getProperty("user.dir");
+		java.io.File f = new java.io.File(base, "WebContent/images");
+		if (f.exists()) {
+			return f.getAbsolutePath() + java.io.File.separator;
+		}
+		f = new java.io.File(base, "Cloud_Tailor-main/WebContent/images");
+		if (f.exists()) {
+			return f.getAbsolutePath() + java.io.File.separator;
+		}
+		// Fallback to current dir plus standard path
+		return base + java.io.File.separator + "WebContent" + java.io.File.separator + "images" + java.io.File.separator;
 	}
 
 	public static String GetProjectPath() {
-		return "E:\\CloudTailor\\WebContent\\images\\";
+		return GetSourcePath();
 	}
 
 	public void copy(File src, File dest) throws IOException {
