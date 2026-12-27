@@ -211,6 +211,12 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 
 <br>
 
+  ## 👥 Contributors
+
+- Deepthi G Acharya(https://github.com/rdeepthiacharya)
+- Harini B K(https://github.com/Harii02)
+<br><br>
+
 
 <p align="center">
 <strong>🧵 Threaded Heavens</strong> · Built with Java, JSP, and MySQL
